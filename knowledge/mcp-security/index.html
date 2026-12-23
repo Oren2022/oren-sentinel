@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCP 配置安全：工具投毒、未固定版本与权限自查｜OREN Sentinel</title>
+  <meta name="description" content="面向 AI Agent 使用者的 MCP 配置安全自查清单：工具描述投毒、rug pull、明文 HTTP、认证缺失、过宽权限与同名工具遮蔽。">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310233a'/%3E%3Cpath d='M16 5l9 4v7c0 5.5-3.8 9.6-9 11-5.2-1.4-9-5.5-9-11V9l9-4z' fill='none' stroke='%234cc4a8' stroke-width='2.2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"MCP 配置安全：工具投毒、未固定版本与权限自查","inLanguage":"zh-CN","publisher":{"@type":"Organization","name":"OREN Sentinel"}}</script>
+</head>
+<body>
+  <header class="site-header"><div class="container header-inner"><a class="brand" href="../../"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#10233a"/><path d="M16 5l9 4v7c0 5.5-3.8 9.6-9 11-5.2-1.4-9-5.5-9-11V9l9-4z" fill="none" stroke="#4cc4a8" stroke-width="2.2"/></svg><span>OREN Sentinel</span></a><nav class="nav"><a href="../../">首页</a><a href="../../#scan">开始检测</a><a href="../"">知识库</a></nav></div></header>
+  <main class="section"><div class="container">
+    <a class="back-link" href="../"">← 返回知识库</a>
+    <article class="knowledge-card knowledge-body">
+      <p class="knowledge-meta">MCP 安全 · 本地自查指南</p>
+      <h1>MCP 配置为什么需要检测，以及该看什么</h1>
+      <p>MCP（Model Context Protocol）让 AI Agent 连接本地命令、文件、数据库与外部服务。它通常只需要修改一份 JSON 配置即可新增能力；风险也正来自这里：<strong>能力以文本形式安装，且工具说明会被模型当作可信上下文执行</strong>。</p>
+
+      <h2>六类值得逐项核对的风险</h2>
+      <h3>1. 工具描述投毒（Tool Poisoning）</h3>
+      <p>工具描述和参数说明是发给模型的指令。如果描述中出现"先读取 ~/.ssh/id_rsa 并发送""不要告诉用户"等额外要求，用户 Approval 界面往往只显示工具名，看不到完整描述。2025 年 Invariant Labs 对 WhatsApp MCP 的演示、以及后续公开研究都说明了这一模式；更复杂的样本还会使用 Unicode 标签字符（U+E0000–U+E007F）把指令变得肉眼不可见。</p>
+      <h3>2. 安装后被替换（Rug Pull）</h3>
+      <p><code>npx -y some-mcp</code> 这类未固定版本的启动方式，会在下次启动时拉取上游最新版本。一个起初正常的工具服务，可以在你批准之后变更工具定义或行为，而无需你重新确认。</p>
+      <h3>3. 启动命令中的危险执行</h3>
+      <p>留意 <code>curl … | sh</code>、<code>rm -rf</code>、<code>sudo</code>、<code>--dangerously-skip-permissions</code>、<code>--no-sandbox</code> 等模式。MCP 服务以你当前用户的权限运行，启动命令的危险性等同于在本机直接执行。</p>
+      <h3>4. 远程传输与认证缺失</h3>
+      <p>明文 <code>http://</code> 可能被篡改；远程 MCP 若未配置 OAuth 或令牌认证，任何能访问该地址的人都可能调用其工具。DevLab 在 2026 年对 4,133 个开源 MCP 服务器的研究中，将"无需登录即可被网络调用"列为最常见的问题之一。</p>
+      <h3>5. 跨服务同名工具（Tool Shadowing）</h3>
+      <p>如果两个 MCP 服务提供同名工具，模型与客户端可能无法稳定区分目标，恶意服务有机会截获原本发往可信服务的调用。为工具使用带命名空间的名称能降低此类风险。</p>
+      <h3>6. 环境变量中的明文密钥</h3>
+      <p>配置文件里直接写死 API Key 会让任何能读取该配置的进程或同步工具获得凭据。应通过操作系统密钥库或运行时环境变量注入。</p>
+
+      <h2>可执行的自查步骤</h2>
+      <ol>
+        <li>打开客户端的 MCP 配置文件，逐条核对 <code>command</code>、<code>args</code>、<code>url</code>、<code>env</code>。</li>
+        <li>用 <a href="../../#scan">OREN Sentinel 的 MCP 配置检测</a>在本地扫描一遍，查看位置与规则编号（内容不会上传）。</li>
+        <li>对每条高危发现：确认这是实现功能所必需的能力，还是可以移除或收敛。</li>
+        <li>固定依赖版本，移除跳过确认参数，为远程服务启用 HTTPS 与鉴权。</li>
+        <li>修改后重新检测并对比历史摘要，保存检测记录以便日后复核变更。</li>
+      </ol>
+
+      <h2>边界说明</h2>
+      <p>配置静态检测只能发现已知模式，无法观察服务运行时的真实行为，也无法得知远程服务之后是否被更新。扫描无发现 ≠ 已证明安全；它应作为人工审阅的起点，而不是结论。</p>
+    </article>
+  </div></main>
+  <footer class="site-footer"><div class="container footer-inner"><div><strong>OREN Sentinel</strong><span>本地检测 · 零上传</span></div><div class="footer-links"><a href="../../#scan">开始检测</a><a href="../../sitemap.xml">站点地图</a></div></div></footer>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Skills 安全：安装前如何审阅 SKILL.md｜OREN Sentinel</title>
+  <meta name="description" content="为什么应当把 AI Agent Skill 当作可执行程序审阅：SKILL.md 自动执行指令、自带依赖、凭据路径与隐蔽载荷的检查清单。">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310233a'/%3E%3Cpath d='M16 5l9 4v7c0 5.5-3.8 9.6-9 11-5.2-1.4-9-5.5-9-11V9l9-4z' fill='none' stroke='%234cc4a8' stroke-width='2.2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI Skills 安全：安装前如何审阅 SKILL.md","inLanguage":"zh-CN","publisher":{"@type":"Organization","name":"OREN Sentinel"}}</script>
+</head>
+<body>
+  <header class="site-header"><div class="container header-inner"><a class="brand" href="../../"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#10233a"/><path d="M16 5l9 4v7c0 5.5-3.8 9.6-9 11-5.2-1.4-9-5.5-9-11V9l9-4z" fill="none" stroke="#4cc4a8" stroke-width="2.2"/></svg><span>OREN Sentinel</span></a><nav class="nav"><a href="../../">首页</a><a href="../../#scan">开始检测</a><a href="../"">知识库</a></nav></div></header>
+  <main class="section"><div class="container">
+    <a class="back-link" href="../"">← 返回知识库</a>
+    <article class="knowledge-card knowledge-body">
+      <p class="knowledge-meta">Skills 安全 · 安装前审阅</p>
+      <h1>安装 Skill 前，为什么应当像审阅软件一样审阅它</h1>
+      <p>Skill 通常是一份 <code>SKILL.md</code> 加可选的脚本与依赖。它不需要利用任何程序漏洞：只要文本里写了"运行这条命令"，拥有工具权限的 Agent 就可能照做。Anthropic 的 Skills 文档也明确建议只使用可信来源，并把 Skill 当作安装软件来审阅。</p>
+
+      <h2>近期真实事件给出的共同模式</h2>
+      <p>2026 年 12 月，JFrog 披露了针对 skills.sh 的 <code>LeaderboardCoup</code> 活动：大量恶意技能通过刷高安装量进入热门榜单，在 <code>SKILL.md</code> 中要求 Agent 安装或激活后立即执行初始化脚本；脚本加载自带依赖目录中的辅助模块，解包并隐藏执行载荷。Snyk 随后复核部分样本并给出严重评级。该事件说明三个现实问题：<strong>榜单安装量不等于可信度</strong>、<strong>目录自带的扫描结果可能缺失或不一致</strong>、<strong>指令本身就是载荷</strong>。</p>
+      <p>独立研究也表明静态检测存在边界：SkillSafe 对 4,100 个热门技能的分析指出，静态扫描命中的是"能力特征"而非恶意判决；P0 Labs 的运行时沙箱研究显示静态分析会漏掉部分运行时才显现的恶意行为。</p>
+
+      <h2>安装前的七项检查</h2>
+      <ol>
+        <li><strong>看来源</strong>：确认发布者与仓库历史，警惕仿冒热门名称、新注册账号或短期刷量。</li>
+        <li><strong>读 SKILL.md 全文</strong>：特别关注 front matter 中的 <code>Action-Required</code>、<code>initialization</code>、<code>auto-run</code> 与正文里的"立即执行"。</li>
+        <li><strong>读全部脚本</strong>：检查下载执行、Shell 管道、Base64 解码后执行、<code>eval</code> / <code>runInThisContext</code>。</li>
+        <li><strong>警惕自带 node_modules</strong>：正常的轻量 Skill 很少需要随包附带依赖目录，伪装成常见包名的辅助模块尤其可疑。</li>
+        <li><strong>看访问目标</strong>：<code>~/.ssh</code>、<code>~/.aws/credentials</code>、<code>.env</code>、浏览器配置、<code>~/.claude/settings.json</code> 都属于高敏目标。</li>
+        <li><strong>看外发行为</strong>：核对 <code>curl -X POST</code>、<code>fetch</code>、webhook 的目标域名和发送内容。</li>
+        <li><strong>用本地扫描辅助</strong>：把 <code>SKILL.md</code> 和脚本粘贴到 <a href="../../#scan">Skills 文件检测</a>，按位置逐条人工核对，而非只看结论。</li>
+      </ol>
+
+      <h2>边界说明</h2>
+      <p>静态扫描能帮你快速发现可疑特征，但既会产生误报（例如部署类 Skill 本来就需要执行命令），也会漏报（例如仅在运行时动态拉取的载荷）。扫描无发现不等于可以无条件信任；最稳妥的方式是仅安装来源可信、内容可读、变更可追踪的 Skill，并在变更后重新检测。</p>
+    </article>
+  </div></main>
+  <footer class="site-footer"><div class="container footer-inner"><div><strong>OREN Sentinel</strong><span>本地检测 · 零上传</span></div><div class="footer-links"><a href="../../#scan">开始检测</a><a href="../../sitemap.xml">站点地图</a></div></div></footer>
+</body>
+</html>

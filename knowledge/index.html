@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>知识库｜OREN Sentinel · AI Agent 安全</title>
+  <meta name="description" content="OREN Sentinel 知识库：基于公开安全研究整理 MCP 安全、AI Skills 风险、Agent 最小权限与提示词注入的实用检查方法。">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310233a'/%3E%3Cpath d='M16 5l9 4v7c0 5.5-3.8 9.6-9 11-5.2-1.4-9-5.5-9-11V9l9-4z' fill='none' stroke='%234cc4a8' stroke-width='2.2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="site-header"><div class="container header-inner">
+    <a class="brand" href="../"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#10233a"/><path d="M16 5l9 4v7c0 5.5-3.8 9.6-9 11-5.2-1.4-9-5.5-9-11V9l9-4z" fill="none" stroke="#4cc4a8" stroke-width="2.2"/></svg><span>OREN Sentinel</span></a>
+    <nav class="nav" aria-label="主导航"><a href="../">首页</a><a href="../#scan">开始检测</a><a href="">知识库</a></nav>
+  </div></header>
+  <main class="section"><div class="container">
+    <div class="section-head"><h1>知识库</h1><p>只写可核对、可操作的内容。每篇文章都说明风险机制、检查方式与局限，不使用虚构案例或评分。</p></div>
+    <div class="know-list">
+      <article class="knowledge-card"><h2><a href="mcp-security/">MCP 配置为什么需要检测，以及该看什么</a></h2><p>工具描述投毒、未固定版本、明文传输与过宽权限：一份面向使用者的 MCP 配置自查清单。</p></article>
+      <article class="knowledge-card"><h2><a href="skills-security/">安装 Skill 前，为什么应当像审阅软件一样审阅它</a></h2><p>从 SKILL.md 的"安装后立即执行"到自带依赖：理解近期恶意技能事件的共同模式。</p></article>
+      <article class="knowledge-card"><h2><a href="agent-permissions/">Agent 最小权限：如何识别不必要的权限</a></h2><p>权限不是越多越方便。识别"读取敏感数据 + 对外发送"这类高危能力组合。</p></article>
+      <article class="knowledge-card"><h2><a href="prompt-injection/">提示词注入：静态基线能做什么、不能做什么</a></h2><p>为什么单靠系统提示词中的一句话挡不住注入，以及应当如何设置边界与确认。</p></article>
+    </div>
+  </div></main>
+  <footer class="site-footer"><div class="container footer-inner"><div><strong>OREN Sentinel</strong><span>本地检测 · 零上传</span></div><div class="footer-links"><a href="../">返回首页</a><a href="../sitemap.xml">站点地图</a></div></div></footer>
+</body>
+</html>

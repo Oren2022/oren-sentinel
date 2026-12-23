@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OREN Sentinel｜AI Agent、MCP 与 Skills 本地安全检测</title>
+  <meta name="description" content="OREN Sentinel 在浏览器本地检测 AI Agent 权限、MCP 配置、Skills 文件、敏感信息与提示词注入风险。内容不上传，报告清晰可执行，明确说明静态检测边界。">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#10233a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OREN Sentinel｜AI Agent、MCP 与 Skills 本地安全检测">
+  <meta property="og:description" content="在把 Agent、MCP 或 Skill 接入工作前，先在本地看清它的风险。零上传、可解释、明确检测边界。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310233a'/%3E%3Cpath d='M16 5l9 4v7c0 5.5-3.8 9.6-9 11-5.2-1.4-9-5.5-9-11V9l9-4z' fill='none' stroke='%234cc4a8' stroke-width='2.2'/%3E%3Cpath d='M11.5 16.5l3 3 6-6.5' fill='none' stroke='%234cc4a8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "OREN Sentinel",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Web Browser",
+        "description": "在浏览器本地检测 AI Agent、MCP 配置、Skills 文件、敏感信息与提示词注入风险的静态分析工具。",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+        "featureList": ["MCP 配置安全检测", "Skills 文件安全检测", "Agent 权限检查", "敏感信息检测", "提示词注入静态基线检查", "可解释检测报告"]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "OREN Sentinel 会把我提交的配置文件上传到服务器吗？",
+            "acceptedAnswer": { "@type": "Answer", "text": "不会。所有检测规则都在你的浏览器本地运行，配置、Skill 文件、日志和提示词不会发送到任何第三方服务器。历史对比仅保存脱敏后的风险摘要，不保存原文。" }
+          },
+          {
+            "@type": "Question",
+            "name": "检测显示未发现已知风险模式，是否代表绝对安全？",
+            "acceptedAnswer": { "@type": "Answer", "text": "不代表。OREN Sentinel 是静态模式检测，只能发现已知风险特征，无法观察 Agent 运行时的真实行为，也无法验证远程工具之后是否被更新。结果应作为人工审阅清单。" }
+          },
+          {
+            "@type": "Question",
+            "name": "第一次使用应该检测什么？",
+            "acceptedAnswer": { "@type": "Answer", "text": "建议先粘贴正在使用的 MCP 配置文件（如 mcpServers JSON）或准备安装的 SKILL.md，查看每项发现的位置、原因与修复建议；再检查配置与日志中的 API Key、Token 是否明文暴露。" }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#scan">跳到检测工具</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="" aria-label="OREN Sentinel 首页">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#10233a"/><path d="M16 5l9 4v7c0 5.5-3.8 9.6-9 11-5.2-1.4-9-5.5-9-11V9l9-4z" fill="none" stroke="#4cc4a8" stroke-width="2.2"/><path d="M11.5 16.5l3 3 6-6.5" fill="none" stroke="#4cc4a8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>OREN Sentinel</span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="#scan">开始检测</a>
+        <a href="#how">工作原理</a>
+        <a href="knowledge/">知识库</a>
+        <a href="#privacy">隐私</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">AI Agent 安全检测 · 本地运行</p>
+        <h1>在把 Agent、MCP 或 Skill 接入工作前，<br>先看清它的风险。</h1>
+        <p class="lead">粘贴配置文件、SKILL.md 或提示词，立即获得清晰的风险位置、原因和修复建议。所有分析都在你的浏览器本地完成，内容不上传。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#scan">开始一次检测</a>
+          <a class="btn btn-secondary" href="#how">先看它如何工作</a>
+        </div>
+        <p class="hero-note">免费 · 无需注册 · 不收集你的配置内容 · 不宣称已证明安全</p>
+      </div>
+    </section>
+
+    <section id="scan" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>开始检测</h2>
+          <p>选择要检查的对象，粘贴内容或读取本机文件。一次只检查一类，结果更清楚。</p>
+        </div>
+
+        <div class="scan-layout">
+          <div class="scan-panel">
+            <fieldset class="mode-group">
+              <legend>1. 选择检测类型</legend>
+              <div class="mode-list" id="mode-list">
+                <button type="button" class="mode-btn is-active" data-mode="mcp" aria-pressed="true">
+                  <strong>MCP 配置</strong><span>检查工具来源、启动命令、权限与工具描述投毒</span>
+                </button>
+                <button type="button" class="mode-btn" data-mode="skill" aria-pressed="false">
+                  <strong>Skills 文件</strong><span>检查 SKILL.md、自动执行指令、凭据访问与外发</span>
+                </button>
+                <button type="button" class="mode-btn" data-mode="agent" aria-pressed="false">
+                  <strong>Agent 权限</strong><span>检查权限范围、危险操作和高风险能力组合</span>
+                </button>
+                <button type="button" class="mode-btn" data-mode="secrets" aria-pressed="false">
+                  <strong>敏感信息</strong><span>检查配置或日志中的 API Key、Token、密码与私钥</span>
+                </button>
+                <button type="button" class="mode-btn" data-mode="injection" aria-pressed="false">
+                  <strong>提示词注入基线</strong><span>检查常见注入载荷与提示词隔离规则</span>
+                </button>
+              </div>
+            </fieldset>
+
+            <div class="field-block">
+              <div class="field-head">
+                <label for="input-text"><strong>2. 粘贴或读取要检测的内容</strong></label>
+                <div class="file-actions">
+                  <label class="btn btn-ghost btn-sm" for="file-input">读取本地文件</label>
+                  <input type="file" id="file-input" class="visually-hidden" accept=".json,.md,.txt,.yml,.yaml,.toml,.log,.js,.ts,.py,.sh,.env">
+                  <button type="button" class="btn btn-ghost btn-sm" id="load-sample">填入示例</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="clear-input">清空</button>
+                </div>
+              </div>
+              <p class="field-hint" id="input-hint">支持 mcpServers 格式的 JSON 配置（例如 Claude Desktop 或 Cursor 的 MCP 配置）。</p>
+              <textarea id="input-text" rows="12" spellcheck="false" placeholder="在此粘贴配置内容…"></textarea>
+              <div class="input-meta"><span id="file-name"></span><span id="char-count">0 字符</span></div>
+            </div>
+
+            <div class="run-row">
+              <button type="button" class="btn btn-primary btn-lg" id="run-scan">开始本地检测</button>
+              <span class="status-text" id="status-text" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <aside class="scan-aside">
+            <div class="info-card">
+              <h3>检测前你需要知道</h3>
+              <ul>
+                <li><strong>不上传</strong>：输入仅在当前浏览器内分析，没有后端接口。</li>
+                <li><strong>不执行</strong>：不会运行配置里的命令，也不会调用任何模型。</li>
+                <li><strong>不脱敏以外传</strong>：报告中的疑似密钥会自动打码，但请仍妥善保管报告。</li>
+                <li><strong>有边界</strong>：这是静态模式检测，不能替代运行时行为测试。</li>
+              </ul>
+            </div>
+            <div class="info-card">
+              <h3>结果怎么看</h3>
+              <ol>
+                <li>先看<strong>最高风险等级</strong>，决定是否暂停使用该配置或 Skill。</li>
+                <li>逐条查看<strong>位置、原因、影响、修复建议</strong>。</li>
+                <li>修复后重新检测，并用下方<strong>历史摘要对比</strong>确认改善。</li>
+              </ol>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="report-section" class="section section-alt" hidden>
+      <div class="container">
+        <div class="section-head">
+          <h2>检测报告</h2>
+          <p id="report-meta"></p>
+        </div>
+        <div id="report-body" class="report-body"></div>
+        <div class="report-actions">
+          <button type="button" class="btn btn-secondary" id="export-json">导出 JSON 报告</button>
+          <button type="button" class="btn btn-secondary" id="export-html">导出 HTML 报告</button>
+          <button type="button" class="btn btn-ghost" id="compare-toggle">查看历史摘要对比</button>
+        </div>
+        <div id="history-panel" class="history-panel" hidden>
+          <div class="history-head">
+            <h3>本机历史检测摘要</h3>
+            <button type="button" class="btn btn-ghost btn-sm" id="clear-history">清除历史</button>
+          </div>
+          <p class="field-hint">仅在本机浏览器保存风险等级、规则编号与数量，不保存你粘贴的原文或密钥。更换浏览器或清理浏览器数据后记录会消失。</p>
+          <div id="history-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>它如何工作</h2>
+          <p>不靠神秘评分，只给出你能核对的依据。</p>
+        </div>
+        <div class="steps">
+          <div class="step"><span class="step-num">01</span><h3>读取你指定的内容</h3><p>由你主动粘贴或选择本机文件。工具不扫描你的整个磁盘，不连接你的 Agent，不读取环境变量。</p></div>
+          <div class="step"><span class="step-num">02</span><h3>运行确定性规则</h3><p>按已公开的分类检查权限、危险命令、隐藏字符、凭据模式与注入特征。相同输入得到相同结果，便于复核。</p></div>
+          <div class="step"><span class="step-num">03</span><h3>输出可执行的报告</h3><p>每条问题标明位置、原因、可能影响与修复方式，同时列出本次未覆盖的范围与局限。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>检测范围</h2>
+          <p>围绕真实接入场景，而不是堆砌功能数量。</p>
+        </div>
+        <div class="cap-grid">
+          <article><h3>MCP 配置</h3><p>启动命令、未固定版本、明文传输、缺少认证、工具描述投毒、隐藏字符、跨服务同名工具。</p><a href="knowledge/mcp-security/">了解 MCP 风险 →</a></article>
+          <article><h3>Skills 文件</h3><p>安装后立即执行、下载执行、自带依赖、凭据路径、外部发送与指令隐藏。</p><a href="knowledge/skills-security/">了解 Skills 风险 →</a></article>
+          <article><h3>Agent 权限</h3><p>过宽权限、跳过确认、破坏性动作，以及"读取敏感数据 + 对外发送"的高危能力组合。</p><a href="knowledge/agent-permissions/">了解最小权限 →</a></article>
+          <article><h3>敏感信息与注入基线</h3><p>配置与日志中的密钥、令牌、私钥；输入中的常见提示词注入载荷与提示词隔离规则。</p><a href="knowledge/prompt-injection/">了解提示词注入 →</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy" class="section">
+      <div class="container">
+        <div class="section-head"><h2>隐私与检测边界</h2></div>
+        <div class="privacy-box">
+          <p><strong>零上传：</strong>OREN Sentinel 是纯静态前端应用。检测逻辑全部在浏览器执行，页面不会把你的配置文件、SKILL.md、日志或提示词发送到任何服务器，也没有账号系统。</p>
+          <p><strong>本地对比：</strong>历史摘要通过浏览器 localStorage 仅保存检测时间、类型、风险等级、各级别计数与命中的规则编号，不含输入原文；你可以随时清除。</p>
+          <p><strong>诚实的边界：</strong>静态规则只能发现已知模式。"未发现已知风险模式"不等于"已证明安全"；它不能检测运行时行为、远程服务的后续变更（rug pull），也不能替代人工审阅代码和权限。我们不使用虚假评分、虚假用户数或安全认证标识。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>OREN Sentinel</strong><span>AI Agent 安全检测 · 本地运行</span></div>
+      <div class="footer-links">
+        <a href="knowledge/">知识库</a>
+        <a href="sitemap.xml">站点地图</a>
+        <a href="robots.txt">robots.txt</a>
+      </div>
+      <div class="footer-meta">引擎版本 <span id="engine-version">0.1.0</span> · 静态模式检测</div>
+    </div>
+  </footer>
+
+  <script src="engine/rules.js"></script>
+  <script src="engine/scanners.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

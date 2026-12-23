@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://oren2022.github.io/oren-sentinel/sitemap.xml
