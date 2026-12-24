@@ -185,6 +185,17 @@ textarea:focus { outline: 2px solid var(--teal); outline-offset: -1px; border-co
 .footer-links { display: flex; gap: 16px; }
 .footer-meta { font-size: 0.8rem; }
 
+.quick-path { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; font-size: 0.86rem; color: var(--ink-soft); }
+.quick-path span { display: inline-flex; align-items: center; gap: 7px; }
+.quick-path b { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--bg-alt); border: 1px solid var(--border); color: var(--teal); font-size: 0.76rem; }
+.path-help { margin: 0 0 12px; padding: 10px 14px; background: var(--bg-alt); border: 1px solid var(--border); border-radius: var(--radius); font-size: 0.85rem; color: var(--ink-soft); }
+.path-help summary { cursor: pointer; color: var(--ink); font-weight: 600; }
+.path-help ul { margin: 10px 0 0; padding-left: 18px; }
+.path-help li { margin: 5px 0; }
+.path-help code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; background: var(--surface); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.report-retest { margin-top: 10px; }
+#copy-status { align-self: center; }
+
 @media (max-width: 860px) {
   .scan-layout, .steps, .cap-grid { grid-template-columns: 1fr; }
   .hero { padding: 52px 0 44px; }

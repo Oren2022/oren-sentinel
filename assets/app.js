@@ -286,7 +286,7 @@
     download(filenameBase() + '.html', lines.join('\n'), 'text/html;charset=utf-8');
   }
 
-  function runScan() {
+  function runScan(isDemo) {
     var text = input.value;
     var check = R.validateInput(text);
     if (!check.ok) { setStatus(check.message, true); return; }
@@ -297,13 +297,49 @@
       try {
         lastReport = S.SCANNERS[currentMode](text);
         renderReport(lastReport);
-        setStatus('检测完成：' + lastReport.findings.length + ' 项发现（' + riskLabel(lastReport.riskLevel) + '）。');
+        setStatus('检测完成：' + lastReport.findings.length + ' 项发现（' + riskLabel(lastReport.riskLevel) + '）' + (isDemo ? '，演示样本仅用于了解报告格式。' : '。'));
       } catch (e) {
         setStatus('本地检测出错：' + (e && e.message ? e.message : '未知错误'), true);
       } finally {
         btn.disabled = false;
       }
     }, 30);
+  }
+
+  function buildSummaryText(report) {
+    var lines = [];
+    lines.push('OREN Sentinel 本地检测摘要（脱敏，不含输入原文）');
+    lines.push('类型：' + MODE_INFO[report.scanType].label);
+    lines.push('时间：' + formatTime(report.scannedAt) + ' · 引擎版本：' + report.engineVersion);
+    lines.push('结果：' + riskLabel(report.riskLevel) + '（共 ' + report.findings.length + ' 项发现）');
+    lines.push('严重 ' + report.summary.critical + ' / 高危 ' + report.summary.high +
+      ' / 中危 ' + report.summary.medium + ' / 低危 ' + report.summary.low + ' / 提示 ' + report.summary.info);
+    report.findings.slice(0, 12).forEach(function (f, i) {
+      lines.push((i + 1) + '. [' + (R.SEVERITY_LABEL[f.severity] || f.severity) + '] ' +
+        f.title + ' (' + f.ruleId + ') · ' + f.location + ' · 修复：' + f.fix);
+    });
+    if (report.findings.length > 12) lines.push('另有 ' + (report.findings.length - 12) + ' 项，请导出完整报告查看。');
+    lines.push('边界：静态模式检测，“未发现已知风险模式”不等于已证明安全。');
+    return lines.join('\n');
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'absolute';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) resolve(); else reject(new Error('copy unavailable'));
+    });
   }
 
   // 绑定事件
@@ -351,7 +387,27 @@
     reportSection.hidden = true;
   });
 
-  $('run-scan').addEventListener('click', runScan);
+  $('try-demo').addEventListener('click', function () {
+    setMode('mcp');
+    input.value = MODE_INFO.mcp.sample;
+    lastSourceName = '';
+    $('file-name').textContent = '已填入演示样本（仅用于了解报告格式）';
+    updateCharCount();
+    $('scan').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    runScan(true);
+  });
+
+  $('run-scan').addEventListener('click', function () { runScan(false); });
+  $('copy-summary').addEventListener('click', function () {
+    if (!lastReport) return;
+    var copyStatus = $('copy-status');
+    copyText(buildSummaryText(lastReport)).then(function () {
+      copyStatus.textContent = '已复制脱敏摘要（不含输入原文与密钥）';
+    }).catch(function () {
+      copyStatus.textContent = '当前浏览器不支持自动复制，请改用导出报告';
+    });
+    setTimeout(function () { copyStatus.textContent = ''; }, 4000);
+  });
   $('export-json').addEventListener('click', function () {
     if (!lastReport) return;
     download(filenameBase() + '.json', JSON.stringify(lastReport, null, 2), 'application/json;charset=utf-8');

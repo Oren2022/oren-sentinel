@@ -23,7 +23,7 @@
         "operatingSystem": "Web Browser",
         "description": "在浏览器本地检测 AI Agent、MCP 配置、Skills 文件、敏感信息与提示词注入风险的静态分析工具。",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
-        "featureList": ["MCP 配置安全检测", "Skills 文件安全检测", "Agent 权限检查", "敏感信息检测", "提示词注入静态基线检查", "可解释检测报告"]
+        "featureList": ["MCP 配置安全检测", "Skills 文件安全检测", "Agent 权限检查", "敏感信息检测", "提示词注入静态基线检查", "可解释检测报告", "一键体验示例报告", "复制脱敏报告摘要", "本机历史检测对比"]
       },
       {
         "@type": "FAQPage",
@@ -41,7 +41,17 @@
           {
             "@type": "Question",
             "name": "第一次使用应该检测什么？",
-            "acceptedAnswer": { "@type": "Answer", "text": "建议先粘贴正在使用的 MCP 配置文件（如 mcpServers JSON）或准备安装的 SKILL.md，查看每项发现的位置、原因与修复建议；再检查配置与日志中的 API Key、Token 是否明文暴露。" }
+            "acceptedAnswer": { "@type": "Answer", "text": "建议先粘贴正在使用的 MCP 配置文件（如 mcpServers JSON）或准备安装的 SKILL.md，查看每项发现的位置、原因与修复建议；再检查配置与日志中的 API Key、Token 是否明文暴露。也可以点击「一键体验示例报告」先看报告格式。" }
+          },
+          {
+            "@type": "Question",
+            "name": "OREN Sentinel 与命令行安全扫描器有什么不同？",
+            "acceptedAnswer": { "@type": "Answer", "text": "OREN Sentinel 是纯浏览器应用，无需安装 CLI、无需 Python 或 Node 环境、无需配置模型密钥，也无需注册账号；适合在安装某个 MCP 服务或 Skill 前做快速、零上传的静态自检。命令行工具通常更擅长自动发现本机全部配置并接入 CI，两者可以互补。" }
+          },
+          {
+            "@type": "Question",
+            "name": "支持哪些常见配置文件？",
+            "acceptedAnswer": { "@type": "Answer", "text": "支持包含 mcpServers 的 JSON 配置（如 Claude Desktop、Cursor、项目 .mcp.json）、SKILL.md 与技能脚本、Agent 权限清单（JSON/YAML/文本）、配置文件与日志片段，以及系统提示词与外部输入的文本。检测只读取你主动粘贴或选择的文件。" }
           }
         ]
       }
@@ -74,7 +84,12 @@
         <p class="lead">粘贴配置文件、SKILL.md 或提示词，立即获得清晰的风险位置、原因和修复建议。所有分析都在你的浏览器本地完成，内容不上传。</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#scan">开始一次检测</a>
-          <a class="btn btn-secondary" href="#how">先看它如何工作</a>
+          <button type="button" class="btn btn-secondary" id="try-demo">一键体验示例报告</button>
+        </div>
+        <div class="quick-path" aria-label="三步完成检测">
+          <span><b>1</b> 选检测类型</span>
+          <span><b>2</b> 粘贴或读取本地文件</span>
+          <span><b>3</b> 查看分级报告与修复建议</span>
         </div>
         <p class="hero-note">免费 · 无需注册 · 不收集你的配置内容 · 不宣称已证明安全</p>
       </div>
@@ -121,6 +136,15 @@
                 </div>
               </div>
               <p class="field-hint" id="input-hint">支持 mcpServers 格式的 JSON 配置（例如 Claude Desktop 或 Cursor 的 MCP 配置）。</p>
+              <details class="path-help">
+                <summary>常见配置文件在哪？（仅读取你选择的文件）</summary>
+                <ul>
+                  <li>Claude Desktop：macOS <code>~/.claude/claude_desktop_config.json</code>，Windows <code>%APPDATA%\Claude\claude_desktop_config.json</code></li>
+                  <li>Cursor：项目内 <code>.cursor/mcp.json</code>，或用户目录 <code>~/.cursor/mcp.json</code></li>
+                  <li>Claude Code / 项目级 MCP：项目内 <code>.mcp.json</code>；Skills：<code>SKILL.md</code></li>
+                  <li>找不到时，直接复制相关配置片段粘贴即可，不需要上传整个目录。</li>
+                </ul>
+              </details>
               <textarea id="input-text" rows="12" spellcheck="false" placeholder="在此粘贴配置内容…"></textarea>
               <div class="input-meta"><span id="file-name"></span><span id="char-count">0 字符</span></div>
             </div>
@@ -164,8 +188,11 @@
         <div class="report-actions">
           <button type="button" class="btn btn-secondary" id="export-json">导出 JSON 报告</button>
           <button type="button" class="btn btn-secondary" id="export-html">导出 HTML 报告</button>
+          <button type="button" class="btn btn-ghost" id="copy-summary">复制脱敏摘要</button>
           <button type="button" class="btn btn-ghost" id="compare-toggle">查看历史摘要对比</button>
+          <span class="status-text" id="copy-status" role="status" aria-live="polite"></span>
         </div>
+        <p class="field-hint report-retest">修改配置、Skill 或 Agent 权限后，请回到本页重新检测；历史摘要会显示风险等级变化，便于确认修复效果。</p>
         <div id="history-panel" class="history-panel" hidden>
           <div class="history-head">
             <h3>本机历史检测摘要</h3>
