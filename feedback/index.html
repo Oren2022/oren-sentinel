@@ -44,6 +44,19 @@
           <label for="fb-output"><strong>3. 复制后提交</strong></label>
           <textarea id="fb-output" rows="12" readonly spellcheck="false"></textarea>
         </div>
+
+        <div class="field-block">
+          <label><strong>可选：分享匿名聚合计数</strong></label>
+          <p class="field-hint">只输出本机按日的「检测发起次数与检测类型」三项字段，不含输入内容、结果、密钥、IP、Cookie 或指纹。生成后由你自愿决定是否手动提交；未提交前不会离开本机。</p>
+          <div class="run-row">
+            <button type="button" class="btn btn-secondary" id="fb-metrics">生成匿名聚合计数</button>
+            <span class="status-text" id="fb-metrics-status" role="status" aria-live="polite"></span>
+          </div>
+          <div id="fb-metrics-block" hidden>
+            <textarea id="fb-metrics-output" rows="6" readonly spellcheck="false"></textarea>
+            <p class="field-hint">手动提交到 <a href="https://github.com/Oren2022/oren-sentinel/issues/new">项目 GitHub Issues</a>，标题请以 <code>[OREN-METRICS]</code> 开头。</p>
+          </div>
+        </div>
       </div>
 
       <aside class="scan-aside">

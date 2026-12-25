@@ -68,4 +68,37 @@
     });
     setTimeout(function () { setStatus(''); }, 5000);
   });
+
+  var USAGE_KEY = 'oren_sentinel_usage_v1';
+  var MODE_LABELS = { mcp: 'MCP 配置', skill: 'Skills 文件', agent: 'Agent 权限', secrets: '敏感信息', injection: '提示词注入' };
+
+  $('fb-metrics').addEventListener('click', function () {
+    var st = $('fb-metrics-status');
+    var raw;
+    try { raw = localStorage.getItem(USAGE_KEY); } catch (e) { raw = null; }
+    var obj = null;
+    if (raw) {
+      try {
+        var p = JSON.parse(raw);
+        if (p && p.schema === 'oren_sentinel_usage_v1' && p.date && p.counts && typeof p.starts === 'number') obj = p;
+      } catch (e) { obj = null; }
+    }
+    if (!obj) {
+      st.textContent = '本机暂无匿名计数记录（一键演示不计入）。';
+      $('fb-metrics-block').hidden = true;
+      return;
+    }
+    var lines = [
+      '[OREN-METRICS] 匿名聚合计数（自愿提交）',
+      '- 日期：' + obj.date,
+      '- 检测发起总数：' + obj.starts
+    ];
+    Object.keys(MODE_LABELS).forEach(function (k) {
+      lines.push('- ' + MODE_LABELS[k] + '：' + Number(obj.counts[k] || 0));
+    });
+    lines.push('', '仅包含日期、检测类型与发起次数；不含输入内容、检测结果、密钥、IP、Cookie 或指纹。');
+    $('fb-metrics-output').value = lines.join('\n');
+    $('fb-metrics-block').hidden = false;
+    st.textContent = '已在本地生成匿名计数，请检查后自行决定是否手动提交。';
+  });
 })();

@@ -8,7 +8,9 @@
   var R = window.ORENRules;
   var S = window.ORENScanners;
   var STORAGE_KEY = 'oren_sentinel_history_v1';
+  var USAGE_KEY = 'oren_sentinel_usage_v1';
   var HISTORY_LIMIT = 20;
+  var USAGE_MODES = ['mcp', 'skill', 'agent', 'secrets', 'injection'];
 
   var MODE_INFO = {
     mcp: {
@@ -286,10 +288,31 @@
     download(filenameBase() + '.html', lines.join('\n'), 'text/html;charset=utf-8');
   }
 
+  /* 仅本机按日记录「检测发起次数与检测类型」，严格白名单，不上传、不含任何身份字段 */
+  function recordLocalStart(mode) {
+    if (USAGE_MODES.indexOf(mode) === -1) return;
+    try {
+      var today = new Date().toISOString().slice(0, 10);
+      var raw = localStorage.getItem(USAGE_KEY);
+      var obj = null;
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && parsed.schema === 'oren_sentinel_usage_v1' && parsed.date === today && parsed.counts) obj = parsed;
+      }
+      if (!obj) {
+        obj = { schema: 'oren_sentinel_usage_v1', date: today, counts: { mcp: 0, skill: 0, agent: 0, secrets: 0, injection: 0 }, starts: 0 };
+      }
+      obj.counts[mode] = Number(obj.counts[mode] || 0) + 1;
+      obj.starts = Number(obj.starts || 0) + 1;
+      localStorage.setItem(USAGE_KEY, JSON.stringify(obj));
+    } catch (e) { /* 隐私优先：本地存储不可用时静默跳过，不影响检测 */ }
+  }
+
   function runScan(isDemo) {
     var text = input.value;
     var check = R.validateInput(text);
     if (!check.ok) { setStatus(check.message, true); return; }
+    if (!isDemo) recordLocalStart(currentMode);
     var btn = $('run-scan');
     btn.disabled = true;
     setStatus('正在本地分析，不会上传内容…');
