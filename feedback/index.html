@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>反馈与误报提交｜OREN Sentinel</title>
+  <meta name="description" content="向 OREN Sentinel 提交误报、漏报、功能需求或使用体验反馈。全部在本地生成反馈模板，不自动上传任何内容。">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310233a'/%3E%3Cpath d='M16 5l9 4v7c0 5.5-3.8 9.6-9 11-5.2-1.4-9-5.5-9-11V9l9-4z' fill='none' stroke='%234cc4a8' stroke-width='2.2'/%3E%3Cpath d='M11.5 16.5l3 3 6-6.5' fill='none' stroke='%234cc4a8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="site-header"><div class="container header-inner">
+    <a class="brand" href="../"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#10233a"/><path d="M16 5l9 4v7c0 5.5-3.8 9.6-9 11-5.2-1.4-9-5.5-9-11V9l9-4z" fill="none" stroke="#4cc4a8" stroke-width="2.2"/><path d="M11.5 16.5l3 3 6-6.5" fill="none" stroke="#4cc4a8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>OREN Sentinel</span></a>
+    <nav class="nav" aria-label="主导航"><a href="../">首页</a><a href="../#scan">开始检测</a><a href="../knowledge/">知识库</a><a href="">反馈</a></nav>
+  </div></header>
+
+  <main class="section"><div class="container">
+    <div class="section-head"><h1>反馈与误报提交</h1><p>误报、漏报、功能需求或使用体验问题，都能帮助工具变得更准确。本页面只在本地生成反馈模板，不会自动上传你输入的内容。</p></div>
+
+    <div class="scan-layout">
+      <div class="scan-panel">
+        <div class="field-block">
+          <label for="fb-type"><strong>1. 反馈类型</strong></label>
+          <select id="fb-type" class="fb-select">
+            <option value="误报（正常配置被标记风险）">误报（正常配置被标记风险）</option>
+            <option value="漏报（风险未被发现）">漏报（风险未被发现）</option>
+            <option value="功能需求">功能需求</option>
+            <option value="使用体验问题">使用体验问题</option>
+            <option value="其他建议">其他建议</option>
+          </select>
+        </div>
+        <div class="field-block">
+          <label for="fb-detail"><strong>2. 描述具体情况</strong></label>
+          <p class="field-hint">请尽量写明检测类型、命中的规则编号、你预期的结果，以及原因。切勿粘贴真实 API Key、Token 或私有配置原文。</p>
+          <textarea id="fb-detail" rows="8" spellcheck="false" placeholder="例如：MCP 配置检测中，波斯语工具描述触发了 MCP-DESC-001，但其中的字符是正常拼写……"></textarea>
+        </div>
+        <div class="run-row">
+          <button type="button" class="btn btn-primary" id="fb-generate">生成反馈模板</button>
+          <button type="button" class="btn btn-secondary" id="fb-copy">复制模板</button>
+          <span class="status-text" id="fb-status" role="status" aria-live="polite"></span>
+        </div>
+        <div class="field-block" id="fb-output-block" hidden>
+          <label for="fb-output"><strong>3. 复制后提交</strong></label>
+          <textarea id="fb-output" rows="12" readonly spellcheck="false"></textarea>
+        </div>
+      </div>
+
+      <aside class="scan-aside">
+        <div class="info-card">
+          <h3>隐私说明</h3>
+          <ul>
+            <li><strong>不自动上传</strong>：本页没有后端接口，也不发送任何网络请求。</li>
+            <li><strong>手动提交</strong>：复制模板后，由你自行决定是否提交到 <a href="https://github.com/Oren2022/oren-sentinel/issues/new">项目 GitHub Issues</a>。</li>
+            <li><strong>先脱敏</strong>：提交前请删除真实密钥、令牌、内网地址与私有配置原文。</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h3>什么样的反馈最有用</h3>
+          <ol>
+            <li>说明检测类型与规则编号（如 MCP-DESC-001）。</li>
+            <li>给出最小的、已脱敏的复现片段。</li>
+            <li>说明你期望的结果与判断依据。</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><div><strong>OREN Sentinel</strong><span>本地检测 · 零上传</span></div><div class="footer-links"><a href="../">返回首页</a><a href="../knowledge/">知识库</a><a href="../sitemap.xml">站点地图</a></div></div></footer>
+  <script src="../engine/rules.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

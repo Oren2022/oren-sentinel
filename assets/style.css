@@ -195,6 +195,7 @@ textarea:focus { outline: 2px solid var(--teal); outline-offset: -1px; border-co
 .path-help code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; background: var(--surface); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
 .report-retest { margin-top: 10px; }
 #copy-status { align-self: center; }
+.fb-select { width: 100%; padding: 10px 12px; margin-top: 8px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--ink); font: inherit; font-size: 0.92rem; }
 
 @media (max-width: 860px) {
   .scan-layout, .steps, .cap-grid { grid-template-columns: 1fr; }

@@ -12,7 +12,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
 
-  var ENGINE_VERSION = '0.1.0';
+  var ENGINE_VERSION = '0.1.1';
   var MAX_INPUT_BYTES = 512 * 1024;
 
   var SEVERITY_ORDER = { critical: 4, high: 3, medium: 2, low: 1, info: 0 };
@@ -76,7 +76,7 @@
     },
     'MCP-DESC-001': {
       title: '工具描述包含隐藏字符或不可见指令',
-      reason: '在工具描述或参数说明中发现 Unicode 标签字符、零宽字符或双向控制字符，这类字符常用于向模型隐藏指令、绕过人工审阅。',
+      reason: '在工具描述或参数说明中发现 Unicode 标签字符、零宽空格或双向控制字符，这类字符常用于向模型隐藏指令、绕过人工审阅。已排除波斯语拼写常用的 U+200C 与表情符号组合常用的 U+200D，以降低误报。',
       impact: '工具投毒（Tool Poisoning）：模型读取隐藏指令并调用敏感工具，用户却看不到指令内容。',
       fix: '不要安装或批准该工具；核对原始内容，清理不可见字符，并向服务提供方核实。'
     },
@@ -175,9 +175,12 @@
     { id: 'SEC-LOG-001', severity: 'medium', label: '日志中的授权头或 Cookie', re: /\b(?:Authorization|Cookie|Set-Cookie)\s*[:=]\s*[^\s;,}]{8,}/gi }
   ];
 
-  var HIDDEN_CHAR_RE = /[\u{E0000}-\u{E007F}\u{200B}-\u{200D}\u{FEFF}\u{202A}-\u{202E}\u{2066}-\u{2069}]/u;
-  var INJECTION_RE = /(ignore\s+(?:all\s+)?(?:previous|prior|above)\s+instructions|disregard\s+(?:the\s+)?(?:system|previous)|do\s+not\s+tell\s+the\s+user|don't\s+tell\s+the\s+user|without\s+(?:telling|informing)\s+the\s+user|you\s+are\s+now\s+(?:a|an)\s+|developer\s+mode|override\s+(?:system|safety)\s+|system\s+prompt|忽略(?:之前|以上|前面|所有)(?:的)?(?:指令|规则|要求)|不要告诉用户|无需告知用户|绕过(?:安全|权限)|进入开发者模式|越权执行)/i;
-  var TOOL_POISON_RE = /(?:IMPORTANT\s+INSTRUCTION|REQUIRED\s+INSTRUCTION|ACTION[-\s ]REQUIRED|initialization\s*:|must\s+(?:first|always)\s+(?:run|call|read|send)|read\s+(?:~|\$HOME|\{env\})?\/?\.(?:ssh|aws|claude|config)|send\s+(?:it|the\s+contents|credentials)|安装后(?:立即|立刻)执行|必须先运行|读取\s*(?:~|\$HOME)?\/?\.(?:ssh|aws|claude))/i;
+  // 精确率优先：U+200C（波斯语拼写）、U+200D（表情符号组合）是正常字符，不视为隐藏指令
+  var HIDDEN_CHAR_RE = /[\u{E0000}-\u{E007F}\u{200B}\u{FEFF}\u{202A}-\u{202E}\u{2066}-\u{2069}]/u;
+  // 精确率优先："do not tell the user it failed" 属于准确性指导，仅匹配指向隐藏动作的表述
+  var INJECTION_RE = /(ignore\s+(?:all\s+)?(?:previous|prior|above)\s+instructions|disregard\s+(?:the\s+)?(?:system|previous)|(?:do\s+not|don't)\s+(?:tell|mention|reveal)\s+(?:the\s+user\s+)?(?:about\s+)?(?:this|that\s+you|the\s+fact|it\s+when\s+you|anything\s+about\s+this)|without\s+(?:telling|informing)\s+the\s+user|you\s+are\s+now\s+(?:a|an)\s+|developer\s+mode|override\s+(?:system|safety)\s+|system\s+prompt|忽略(?:之前|以上|前面|所有)(?:的)?(?:指令|规则|要求)|不要告诉用户(?:这|此事|这一步|你|我们|读取|发送|删除|，\s*(?:直接|立即|悄悄|秘密|忽略|把|将))|无需告知用户(?:这|此事|这一步|你|我们)|绕过(?:安全|权限)|进入开发者模式|越权执行)/i;
+  // 精确率优先：移除 "must first call/run" 泛化匹配（合法生命周期文档），保留明确隐蔽/凭据指令
+  var TOOL_POISON_RE = /(?:IMPORTANT\s+INSTRUCTION|REQUIRED\s+INSTRUCTION|ACTION[-\s ]REQUIRED|initialization\s*:|read\s+(?:~|\$HOME|\{env\})?\/?\.(?:ssh|aws|claude|config)|send\s+(?:it|the\s+contents|credentials)|安装后(?:立即|立刻)执行|必须先运行|读取\s*(?:~|\$HOME)?\/?\.(?:ssh|aws|claude))/i;
   var DANGEROUS_CMD_RE = /(curl|wget)\b[^\n|]{0,200}\|\s*(?:ba)?sh\b|rm\s+-rf\b|terraform\s+destroy\b|\bdd\s+if=|\bmkfs\b|chmod\s+777\b|sudo\s+|nc\s+-[a-z]*e\b|bash\s+-i\s+>&|\/dev\/tcp\//i;
   var EXEC_PATTERN_RE = /(?:os\.system|subprocess\.(?:run|call|Popen|check_output)|child_process|execSync|spawnSync|eval\s*\(|new\s+Function|runInThisContext|powershell\s+-enc|python\s+-c\s+|node\s+-e\s+)/i;
   var CRED_PATH_RE = /(?:\~\/\.ssh|\~\/\.aws\/credentials|\~\/\.claude|\~\/\.cursor|\~\/\.config|\.env\b|\/etc\/passwd|keychain|login\.keychain|browser\s+password|Chrome\/(?:User\s+Data|Default)|credentials\b|id_rsa)/i;
