@@ -30,12 +30,19 @@ python3 -m http.server 8000 --directory site
 # 打开 http://127.0.0.1:8000/
 ```
 
+## OREN AI Autonomy Assessment（v0.5.0）
+
+独立页面 `/autonomy/`：在浏览器本地分析 Python / JavaScript / TypeScript 源码或 ZIP 项目，由六个独立检测模块（目标自主性、持续自主性、自我认知、独立决策、自我改进、环境交互）输出证据、分数与不确定性，经交叉复核后按 `AAI = Σ(wᵢ × Sᵢ)` 计算 100 分制 AI Autonomy Index，并单独给出 Evidence Confidence、Consciousness Indicator Profile（意识相关计算指标，非意识概率、全部标注未验证）与 Runtime Verification（默认未执行）。支持中英文、证据定位、PDF/JSON 导出与本机脱敏历史趋势；用户源码不执行、不上传、不自动联网或安装依赖。标准版本 `AAI-STD-1.0.0` 与规范摘要绑定每份报告。
+
 运行测试：
 
 ```bash
 node --test tests/engine.test.js
+node --test tests/autonomy.test.js
 python3 tests/browser_test.py
+python3 tests/autonomy_browser_test.py
 python3 security/check.py
+python3 scripts/privacy_check.py
 python3 scripts/rsi_verify.py
 ```
 
