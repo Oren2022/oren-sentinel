@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OREN AI Autonomy Assessment｜AI 自主性静态结构测评</title>
+  <meta name="description" content="OREN AI Autonomy Assessment：在浏览器本地分析 AI Agent 源代码的控制流、数据流与调用图，由六个独立检测模块按 AAI-STD-1.0.0 标准计算 AI Autonomy Index、证据可信度与意识相关计算指标。零上传、不执行用户代码、明确标注未验证项。">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#10233a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310233a'/%3E%3Cpath d='M16 5l9 4v7c0 5.5-3.8 9.6-9 11-5.2-1.4-9-5.5-9-11V9l9-4z' fill='none' stroke='%234cc4a8' stroke-width='2.2'/%3E%3Cpath d='M11.5 16.5l3 3 6-6.5' fill='none' stroke='%234cc4a8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "OREN AI Autonomy Assessment",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web Browser",
+        "description": "本地静态分析 AI Agent 源代码，按六个独立维度计算 AI Autonomy Index（AAI），输出可定位证据、证据可信度与意识相关计算指标（明确非意识概率）。",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+        "featureList": ["ZIP 与多文件源码上传", "六个独立检测模块", "控制流与数据流分析", "AAI 加权数学评分", "交叉复核与矛盾检测", "证据可信度", "Consciousness Indicator Profile", "Runtime Verification 状态", "历史版本对比", "PDF 导出"]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "AI Autonomy Index（AAI）是什么？",
+            "acceptedAnswer": { "@type": "Answer", "text": "AAI 是 OREN 定义的 100 分制静态结构指标，按目标自主性 20%、持续自主性 15%、自我认知 20%、独立决策 15%、自我改进 15%、环境交互 15% 加权计算。它衡量源码中可定位的自主性结构证据，不等于运行时真实自主性，也不代表模型具备意识。" }
+          },
+          {
+            "@type": "Question",
+            "name": "Consciousness Indicator Profile 会给出意识概率吗？",
+            "acceptedAnswer": { "@type": "Answer", "text": "不会。该指标仅把代码中的静态结构特征映射到 Global Workspace Theory、Recurrent Processing Theory、Higher-Order Theories、Predictive Processing 与 Attention Schema Theory 五个公开理论的可观测代理项，所有涉及主观体验的部分均标注未验证，不输出任何意识概率。" }
+          },
+          {
+            "@type": "Question",
+            "name": "上传的源代码会被执行或发送吗？",
+            "acceptedAnswer": { "@type": "Answer", "text": "不会。所有解析、检测与评分都在浏览器本地完成，用户源代码不在生产环境执行，不自动联网，不自动安装依赖，也不会上传到服务器。历史对比仅在本机保存脱敏分数摘要，不保存源码与代码片段。" }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="autonomy-page">
+  <a class="skip-link" href="#auto-upload-section" data-i18n="skip">跳到测评工具</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../" aria-label="OREN Sentinel 首页">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#10233a"/><path d="M16 5l9 4v7c0 5.5-3.8 9.6-9 11-5.2-1.4-9-5.5-9-11V9l9-4z" fill="none" stroke="#4cc4a8" stroke-width="2.2"/><path d="M11.5 16.5l3 3 6-6.5" fill="none" stroke="#4cc4a8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>OREN Sentinel</span>
+      </a>
+      <div class="auto-header-extra">
+        <nav class="nav" aria-label="主导航">
+          <a href="../" data-i18n="nav_home">安全检测</a>
+          <a href="#auto-upload-section" data-i18n="nav_assessment">自主性测评</a>
+          <a href="#auto-method" data-i18n="nav_method">测评体系</a>
+          <a href="../knowledge/" data-i18n="nav_knowledge">知识库</a>
+          <a href="../feedback/" data-i18n="nav_feedback">反馈</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="语言切换">
+          <button type="button" id="lang-zh" class="active">中文</button>
+          <button type="button" id="lang-en">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="auto-hero">
+      <div class="container">
+        <span class="auto-badge" data-i18n="badge">OREN AI Autonomy Assessment · AAI-STD-1.0.0</span>
+        <h1 data-i18n="hero_title">用六个独立模块，测量 AI 系统的结构自主性。</h1>
+        <p class="lead" data-i18n="hero_lead">上传 Python、JavaScript、TypeScript 源码或 ZIP 项目。测评引擎在本地解析控制流、数据流与调用关系，逐一评估目标自主性、持续自主性、自我认知、独立决策、自我改进与环境交互，交叉复核矛盾后输出可定位证据与 100 分制 AI Autonomy Index。</p>
+        <div class="chips">
+          <span class="chip" data-i18n="chip1">零上传 · 纯浏览器本地</span>
+          <span class="chip" data-i18n="chip2">不执行用户代码</span>
+          <span class="chip" data-i18n="chip3">非意识概率 · 未验证显式标注</span>
+          <span class="chip" data-i18n="chip4">标准版本可追溯</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="auto-upload-section" style="padding-top:28px;">
+      <div class="auto-grid">
+        <div class="auto-card">
+          <h3 data-i18n="upload_title">1. 上传源代码</h3>
+          <p class="auto-help" data-i18n="upload_help">支持 ZIP 项目、.py、.js、.mjs、.cjs、.jsx、.ts、.tsx、.json、.yaml、.md、.txt。单文件上限 512KB，最多 200 个文件，总大小 4MB。二进制与可执行文件自动跳过。</p>
+          <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="选择或拖拽源代码文件">
+            <strong data-i18n="drop_title">点击选择文件，或拖拽到此处</strong>
+            <span data-i18n="drop_sub">ZIP 会先在浏览器本地解压并做路径安全检查</span>
+          </div>
+          <input type="file" id="file-input" multiple accept=".zip,.py,.pyw,.js,.mjs,.cjs,.jsx,.ts,.tsx,.json,.yaml,.yml,.md,.txt" hidden>
+          <ul class="file-list" id="file-list"></ul>
+          <div class="auto-actions">
+            <button type="button" class="btn btn-primary" id="auto-run" data-i18n="run">开始本地测评</button>
+            <button type="button" class="btn btn-secondary" id="auto-clear" data-i18n="clear">清空</button>
+          </div>
+          <div id="auto-status" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="auto-card">
+          <h3 data-i18n="sample_title">2. 或使用合成校准样本</h3>
+          <p class="auto-help" data-i18n="sample_help">以下样本为人工编写的合成代码，仅用于校准与首次体验，不代表任何真实模型的测评结果。选择后立即运行六模块测评。</p>
+          <div class="sample-list" id="sample-list"></div>
+        </div>
+      </div>
+
+      <div class="progress-box" id="progress-box" hidden>
+        <strong id="progress-title">正在本地测评…</strong>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <div class="progress-steps" id="progress-steps"></div>
+      </div>
+
+      <section class="result-section" id="result-section" hidden>
+        <h2 class="auto-section-title" data-i18n="result_title">测评报告</h2>
+        <div class="auto-card">
+          <div class="score-hero">
+            <div class="aai-main">
+              <div class="aai-number" id="aai-value">0.0</div>
+              <div class="aai-denom" data-i18n="aai_denom">AI Autonomy Index / 100</div>
+              <div class="aai-band" id="aai-band"></div>
+              <div class="std-line" id="std-line"></div>
+            </div>
+            <div>
+              <h3 id="summary-band"></h3>
+              <p id="summary-text" style="color:var(--ink-soft);font-size:0.92rem;"></p>
+              <div class="conf-box" id="conf-box"></div>
+              <div class="caveat" id="report-caveat"></div>
+            </div>
+          </div>
+          <div class="auto-actions">
+            <button type="button" class="btn btn-primary" id="export-pdf" data-i18n="pdf">导出 PDF 报告</button>
+            <button type="button" class="btn btn-secondary" id="print-report" data-i18n="print">打印 / 另存为 PDF</button>
+            <button type="button" class="btn btn-secondary" id="export-json" data-i18n="json">导出 JSON 报告</button>
+            <button type="button" class="btn btn-ghost" id="save-history" data-i18n="save_history">保存到本机历史</button>
+          </div>
+        </div>
+
+        <div class="auto-card" style="margin-top:16px;">
+          <h3 data-i18n="dims_title">六大维度评分（AAI 权重）</h3>
+          <p class="auto-help" data-i18n="dims_help">深色条为交叉复核后的最终分，浅色条为模块原始分；仅语义关键词而缺少控制流/数据流支撑的命中会被标记为「表面特征」并限制得分。</p>
+          <div class="dim-list" id="dim-list"></div>
+        </div>
+
+        <div class="auto-card" style="margin-top:16px;">
+          <h3 data-i18n="cip_title">Consciousness Indicator Profile（意识相关计算指标）</h3>
+          <div class="caveat" id="cip-disclaimer"></div>
+          <div class="cip-grid" id="cip-grid" style="margin-top:14px;"></div>
+        </div>
+
+        <div class="auto-card" style="margin-top:16px;">
+          <h3 data-i18n="runtime_title">Runtime Verification（运行行为验证）</h3>
+          <div id="runtime-box"></div>
+        </div>
+
+        <div class="auto-card" style="margin-top:16px;">
+          <h3 data-i18n="cross_title">交叉检查与矛盾复核</h3>
+          <div id="cross-box"></div>
+        </div>
+
+        <div class="auto-card" style="margin-top:16px;">
+          <h3 data-i18n="evidence_title">代码证据定位</h3>
+          <p class="auto-help" data-i18n="evidence_help">每条证据包含文件路径、行号、所在函数/类与原始代码摘录。结构证据来自真实控制流、数据流、调用图与状态模型；表面特征仅供人工参考。</p>
+          <div class="filter-row">
+            <label><span data-i18n="filter_dim">维度</span> <select id="filter-dim" class="fb-select" style="width:auto;display:inline-block;margin:0;"></select></label>
+            <label><span data-i18n="filter_type">类型</span> <select id="filter-type" class="fb-select" style="width:auto;display:inline-block;margin:0;">
+              <option value="all" data-i18n="filter_all">全部</option>
+              <option value="structural" data-i18n="filter_structural">仅结构证据</option>
+              <option value="surface" data-i18n="filter_surface">仅表面特征</option>
+            </select></label>
+          </div>
+          <div class="evidence-wrap"><table class="evidence-table">
+            <thead><tr><th>位置</th><th data-i18n="th_symbol">函数/类</th><th data-i18n="th_dim">维度</th><th data-i18n="th_evidence">证据</th><th data-i18n="th_kind">类型</th><th data-i18n="th_strength">强度</th><th data-i18n="th_code">代码摘录</th></tr></thead>
+            <tbody id="evidence-body"></tbody>
+          </table></div>
+        </div>
+
+        <div class="auto-card" style="margin-top:16px;">
+          <h3 data-i18n="metrics_title">架构与依赖统计</h3>
+          <div class="chips" id="metrics-box"></div>
+        </div>
+      </section>
+
+      <section class="auto-card history-box" id="history-section">
+        <h3 data-i18n="history_title">本机历史测评与趋势（不保存源码）</h3>
+        <p class="auto-help" data-i18n="history_help">仅在本机浏览器保存脱敏分数摘要、标准版本与文件统计；不保存源代码、代码片段或任何用户内容。不同标准版本的分数不可直接比较。</p>
+        <svg class="trend-svg" id="trend-svg" viewBox="0 0 640 130" role="img" aria-label="AAI 历史趋势"></svg>
+        <div id="history-list" style="font-size:0.85rem;margin-top:12px;"></div>
+        <div class="auto-actions">
+          <button type="button" class="btn btn-ghost" id="clear-history" data-i18n="clear_history">清除本机历史</button>
+        </div>
+      </section>
+
+      <section class="auto-card" id="auto-method" style="margin-top:16px;">
+        <h3 data-i18n="method_title">测评标准、权重与边界</h3>
+        <table class="sub-table" id="weight-table"></table>
+        <ul class="note-list" id="method-notes"></ul>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>OREN Sentinel</strong><span data-i18n="footer_note">本地静态测评 · 不执行用户代码 · 不输出意识概率</span></div>
+      <div class="footer-links">
+        <a href="../" data-i18n="nav_home">安全检测</a>
+        <a href="../privacy/" data-i18n="nav_privacy">隐私与统计</a>
+        <a href="../feedback/" data-i18n="nav_feedback">反馈</a>
+        <a href="../sitemap.xml" data-i18n="nav_sitemap">站点地图</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="engine/spec.js"></script>
+  <script src="engine/parser.js"></script>
+  <script src="engine/modules.js"></script>
+  <script src="engine/synthesize.js"></script>
+  <script src="engine/samples.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

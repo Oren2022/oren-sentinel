@@ -4,6 +4,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var USAGE_KEY = 'oren_sentinel_usage_v1';
   var HISTORY_KEY = 'oren_sentinel_history_v1';
+  var AUTONOMY_KEY = 'oren_sentinel_autonomy_v1';
   var MODES = [
     ['mcp', 'MCP 配置'],
     ['skill', 'Skills 文件'],
@@ -41,8 +42,9 @@
     try {
       localStorage.removeItem(USAGE_KEY);
       localStorage.removeItem(HISTORY_KEY);
+      localStorage.removeItem(AUTONOMY_KEY);
       renderUsage();
-      $('clear-status').textContent = '已清除本机匿名计数与历史摘要。';
+      $('clear-status').textContent = '已清除本机匿名计数、历史摘要与自主性测评历史。';
     } catch (e) {
       $('clear-status').textContent = '清除失败：当前浏览器禁用了本地存储。';
     }

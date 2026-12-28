@@ -23,7 +23,7 @@
         "operatingSystem": "Web Browser",
         "description": "在浏览器本地检测 AI Agent、MCP 配置、Skills 文件、敏感信息与提示词注入风险的静态分析工具。",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
-        "featureList": ["MCP 配置安全检测", "Skills 文件安全检测", "Agent 权限检查", "敏感信息检测", "提示词注入静态基线检查", "可解释检测报告", "一键体验示例报告", "复制脱敏报告摘要", "本机历史检测对比"]
+        "featureList": ["MCP 配置安全检测", "Skills 文件安全检测", "Agent 权限检查", "敏感信息检测", "提示词注入静态基线检查", "可解释检测报告", "一键体验示例报告", "复制脱敏报告摘要", "本机历史检测对比", "OREN AI Autonomy Assessment 六维度自主性测评"]
       },
       {
         "@type": "FAQPage",
@@ -52,6 +52,11 @@
             "@type": "Question",
             "name": "支持哪些常见配置文件？",
             "acceptedAnswer": { "@type": "Answer", "text": "支持包含 mcpServers 的 JSON 配置（如 Claude Desktop、Cursor、项目 .mcp.json）、SKILL.md 与技能脚本、Agent 权限清单（JSON/YAML/文本）、配置文件与日志片段，以及系统提示词与外部输入的文本。检测只读取你主动粘贴或选择的文件。" }
+          },
+          {
+            "@type": "Question",
+            "name": "OREN AI Autonomy Assessment 是什么？",
+            "acceptedAnswer": { "@type": "Answer", "text": "这是 OREN Sentinel 的独立自主性测评模块：上传 Python/JS/TS 源码或 ZIP，在本地按六个独立检测模块分析控制流、数据流和调用图，计算 100 分制 AI Autonomy Index，并输出证据可信度、意识相关计算指标与运行行为验证状态。它只反映静态结构证据，不是意识概率，也不执行用户代码。" }
           }
         ]
       }
@@ -69,7 +74,9 @@
       </a>
       <nav class="nav" aria-label="主导航">
         <a href="#scan">开始检测</a>
+        <a href="autonomy/">AI 自主性测评</a>
         <a href="#how">工作原理</a>
+        <a href="autonomy/">AI 自主性测评</a>
         <a href="knowledge/">知识库</a>
         <a href="feedback/">反馈</a>
         <a href="privacy/">隐私</a>
@@ -86,6 +93,11 @@
         <div class="hero-actions">
           <a class="btn btn-primary" href="#scan">开始一次检测</a>
           <button type="button" class="btn btn-secondary" id="try-demo">一键体验示例报告</button>
+          <a class="btn btn-secondary" href="autonomy/">AI 自主性测评 →</a>
+        </div>
+        <div class="info-card" style="margin: 16px 0 0; max-width: 760px; border-left: 3px solid var(--teal);">
+          <strong>新功能：OREN AI Autonomy Assessment</strong>
+          <p style="margin: 4px 0 0; font-size: 0.9rem; color: var(--ink-soft);">上传 Python / JS / TS 源码或 ZIP，六个独立检测模块在本地分析目标自主性、持续自主性、自我认知、独立决策、自我改进与环境交互，输出 AAI 指数、证据可信度与意识相关计算指标（明确非意识概率、不执行用户代码）。</p>
         </div>
         <div class="quick-path" aria-label="三步完成检测">
           <span><b>1</b> 选检测类型</span>

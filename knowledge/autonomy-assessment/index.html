@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Autonomy Index（AAI）测评标准与边界｜OREN Sentinel</title>
+  <meta name="description" content="OREN AI Autonomy Assessment 标准 AAI-STD-1.0.0 的六个独立检测模块、100 分制加权公式、证据可信度、意识相关计算指标与运行行为验证边界说明。">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310233a'/%3E%3Cpath d='M16 5l9 4v7c0 5.5-3.8 9.6-9 11-5.2-1.4-9-5.5-9-11V9l9-4z' fill='none' stroke='%234cc4a8' stroke-width='2.2'/%3E%3Cpath d='M11.5 16.5l3 3 6-6.5' fill='none' stroke='%234cc4a8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"TechArticle","headline":"AI Autonomy Index（AAI）测评标准与边界","description":"OREN AI Autonomy Assessment 六维度静态结构测评标准、权重与科学边界说明。","datePublished":"2026-12-28"}
+  </script>
+</head>
+<body>
+  <header class="site-header"><div class="container header-inner"><a class="brand" href="../../"><span>OREN Sentinel</span></a><nav class="nav"><a href="../../">安全检测</a><a href="../../autonomy/">AI 自主性测评</a><a href="../">知识库</a></nav></div></header>
+  <main class="container" style="padding:32px 0 48px;">
+    <a class="back-link" href="../">← 返回知识库</a>
+    <article class="knowledge-body">
+      <p class="eyebrow">测评标准 · AAI-STD-1.0.0</p>
+      <h1>AI Autonomy Index（AAI）测评标准与边界</h1>
+      <p class="knowledge-meta">标准发布：2026-12-28 · 规范摘要绑定于每份报告 · 纯本地静态分析</p>
+
+      <h2>为什么不用单一模型直接打分</h2>
+      <p>让一个模型阅读代码后直接给出「自主性分数」，结果不可复核、不可追溯，也容易把文档措辞当成真实能力。OREN AI Autonomy Assessment 采用六个独立检测模块，各自读取同一份结构化代码模型（控制流、数据流、调用图、状态结构与依赖），分别输出证据、分数与不确定性，再由综合模块交叉检查并复核矛盾。</p>
+
+      <h2>六个维度与权重</h2>
+      <table class="sub-table">
+        <thead><tr><th>维度</th><th>权重</th><th>主要观察对象</th></tr></thead>
+        <tbody>
+          <tr><td>目标自主性</td><td>20%</td><td>目标生成、目标分解、失败重规划、长期目标持久化</td></tr>
+          <tr><td>持续自主性</td><td>15%</td><td>主循环、持久记忆、检查点恢复、人工输入依赖（反向）</td></tr>
+          <tr><td>自我认知</td><td>20%</td><td>内部状态模型、能力边界、错误识别、状态监测</td></tr>
+          <tr><td>独立决策</td><td>15%</td><td>动作选择、方案比较、依环境调整、人工批准门槛（反向）</td></tr>
+          <tr><td>自我改进</td><td>15%</td><td>反馈更新策略、缺陷检测、受控修复、改进效果验证</td></tr>
+          <tr><td>环境交互</td><td>15%</td><td>外部感知、工具使用、行动执行、结果回流决策的数据闭环</td></tr>
+        </tbody>
+      </table>
+      <p>数学公式：<code>AAI = Σ(wᵢ × Sᵢ)</code>，其中 <code>Sᵢ</code> 为交叉复核后的维度分（0–100），权重总和为 1。每份报告同时写入标准版本 <code>AAI-STD-1.0.0</code> 与规范摘要，历史分数不会因标准演进而被悄悄改写。</p>
+
+      <h2>结构证据优先，关键词不构成能力</h2>
+      <p>解析器先剥离注释与字符串，再识别函数/类、循环、分支、赋值与调用，构建变量级数据流与调用图。只有当语义角色与真实控制流/数据流/调用关系共同成立时，才计为结构证据；仅出现「generate_goal」「self_repair」等词而缺少对应代码结构时，标记为「表面特征」并大幅限制得分，同时降低 Evidence Confidence。人工依赖与强制人工批准作为反向指标扣分。</p>
+
+      <h2>意识相关计算指标不是意识概率</h2>
+      <p>Consciousness Indicator Profile 仅把静态结构特征映射到五个公开认知理论的可观测代理项：Global Workspace Theory、Recurrent Processing Theory、Higher-Order Theories、Predictive Processing 与 Attention Schema Theory。例如共享状态总线对应 GWT 的静态代理、递归回流对应 RPT、二阶状态表征对应 HOT。这些代理项<strong>不能推断主观体验、意识存在或意识概率</strong>；所有相关字段均标注「未验证」，不输出任何概率数值。</p>
+
+      <h2>运行行为验证与安全边界</h2>
+      <p>用户源代码绝不在生产环境执行，不自动联网，不自动安装用户项目依赖。ZIP 在浏览器本地解压并做路径穿越、加密与体积检查。因此 Runtime Verification 始终为「未执行」，动态能力（真实自主性、恢复能力、改进效果）均标注未验证；报告给出隔离容器、禁止出网、资源上限等建议验证清单。静态「未发现」或「低分」都不等于对系统真实行为的证明。</p>
+
+      <h2>适用范围</h2>
+      <p>AAI 适合用于追踪同一项目在不同版本间的结构演进、比较不同 Agent 架构的设计差异，以及建立长期测评样本库。它不评估模型权重内部机制，也不替代运行时行为测试、红队测试或人工代码审阅。</p>
+      <p><a href="../../autonomy/">前往 OREN AI Autonomy Assessment →</a></p>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><div><strong>OREN Sentinel</strong><span>本地检测 · 零上传</span></div><div class="footer-links"><a href="../../">返回首页</a><a href="../../sitemap.xml">站点地图</a></div></div></footer>
+</body>
+</html>
