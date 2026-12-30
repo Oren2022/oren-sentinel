@@ -6,12 +6,12 @@
   <title>MCP 配置安全：工具投毒、未固定版本与权限自查｜OREN Sentinel</title>
   <meta name="description" content="面向 AI Agent 使用者的 MCP 配置安全自查清单：工具描述投毒、rug pull、明文 HTTP、认证缺失、过宽权限与同名工具遮蔽。">
   <meta name="robots" content="index, follow">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310233a'/%3E%3Cpath d='M16 5l9 4v7c0 5.5-3.8 9.6-9 11-5.2-1.4-9-5.5-9-11V9l9-4z' fill='none' stroke='%234cc4a8' stroke-width='2.2'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'%3E%3Cpath d='M26.83 17.91A11 11 0 1 1 23.07 7.57' stroke='%23111827' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M16 8.2v1.8M16 22v1.8M8.2 16h1.8M22 16h1.8' stroke='%23111827' stroke-width='1.8' stroke-linecap='round'/%3E%3Crect x='13.6' y='13.6' width='4.8' height='4.8' rx='1.2' fill='%230F6E6C'/%3E%3Ccircle cx='26.3' cy='12.2' r='2.1' fill='%230F6E6C'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../../assets/style.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"MCP 配置安全：工具投毒、未固定版本与权限自查","inLanguage":"zh-CN","publisher":{"@type":"Organization","name":"OREN Sentinel"}}</script>
 </head>
 <body>
-  <header class="site-header"><div class="container header-inner"><a class="brand" href="../../"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#10233a"/><path d="M16 5l9 4v7c0 5.5-3.8 9.6-9 11-5.2-1.4-9-5.5-9-11V9l9-4z" fill="none" stroke="#4cc4a8" stroke-width="2.2"/></svg><span>OREN Sentinel</span></a><nav class="nav"><a href="../../">首页</a><a href="../../#scan">开始检测</a><a href="../"">知识库</a></nav></div></header>
+  <header class="site-header"><div class="container header-inner"><a class="brand" href="../../"><svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M26.83 17.91A11 11 0 1 1 23.07 7.57" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M16 8.2v1.8M16 22v1.8M8.2 16h1.8M22 16h1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="13.6" y="13.6" width="4.8" height="4.8" rx="1.2" fill="var(--brand)"/><circle cx="26.3" cy="12.2" r="2.1" fill="var(--brand)"/></svg><span class="brand-name"><strong>OREN</strong> Sentinel</span></a><nav class="nav"><a href="../../">首页</a><a href="../../#scan">开始检测</a><a href="../"">知识库</a></nav></div></header>
   <main class="section"><div class="container">
     <a class="back-link" href="../"">← 返回知识库</a>
     <article class="knowledge-card knowledge-body">

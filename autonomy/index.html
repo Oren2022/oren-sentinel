@@ -6,8 +6,8 @@
   <title>OREN AI Autonomy Assessment｜AI 自主性静态结构测评</title>
   <meta name="description" content="OREN AI Autonomy Assessment：在浏览器本地分析 AI Agent 源代码的控制流、数据流与调用图，由六个独立检测模块按 AAI-STD-1.0.0 标准计算 AI Autonomy Index、证据可信度与意识相关计算指标。零上传、不执行用户代码、明确标注未验证项。">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#10233a">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310233a'/%3E%3Cpath d='M16 5l9 4v7c0 5.5-3.8 9.6-9 11-5.2-1.4-9-5.5-9-11V9l9-4z' fill='none' stroke='%234cc4a8' stroke-width='2.2'/%3E%3Cpath d='M11.5 16.5l3 3 6-6.5' fill='none' stroke='%234cc4a8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'%3E%3Cpath d='M26.83 17.91A11 11 0 1 1 23.07 7.57' stroke='%23111827' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M16 8.2v1.8M16 22v1.8M8.2 16h1.8M22 16h1.8' stroke='%23111827' stroke-width='1.8' stroke-linecap='round'/%3E%3Crect x='13.6' y='13.6' width='4.8' height='4.8' rx='1.2' fill='%230F6E6C'/%3E%3Ccircle cx='26.3' cy='12.2' r='2.1' fill='%230F6E6C'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../assets/style.css">
   <link rel="stylesheet" href="style.css">
   <script type="application/ld+json">
@@ -52,16 +52,14 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="../" aria-label="OREN Sentinel 首页">
-        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#10233a"/><path d="M16 5l9 4v7c0 5.5-3.8 9.6-9 11-5.2-1.4-9-5.5-9-11V9l9-4z" fill="none" stroke="#4cc4a8" stroke-width="2.2"/><path d="M11.5 16.5l3 3 6-6.5" fill="none" stroke="#4cc4a8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>OREN Sentinel</span>
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M26.83 17.91A11 11 0 1 1 23.07 7.57" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M16 8.2v1.8M16 22v1.8M8.2 16h1.8M22 16h1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="13.6" y="13.6" width="4.8" height="4.8" rx="1.2" fill="var(--brand)"/><circle cx="26.3" cy="12.2" r="2.1" fill="var(--brand)"/></svg>
+        <span class="brand-name"><strong>OREN</strong> Sentinel</span>
       </a>
       <div class="auto-header-extra">
         <nav class="nav" aria-label="主导航">
           <a href="../" data-i18n="nav_home">安全检测</a>
           <a href="#auto-upload-section" data-i18n="nav_assessment">自主性测评</a>
           <a href="#auto-method" data-i18n="nav_method">测评体系</a>
-          <a href="../knowledge/" data-i18n="nav_knowledge">知识库</a>
-          <a href="../feedback/" data-i18n="nav_feedback">反馈</a>
         </nav>
         <div class="lang-switch" role="group" aria-label="语言切换">
           <button type="button" id="lang-zh" class="active">中文</button>
@@ -77,12 +75,7 @@
         <span class="auto-badge" data-i18n="badge">OREN AI Autonomy Assessment · AAI-STD-1.0.0</span>
         <h1 data-i18n="hero_title">用六个独立模块，测量 AI 系统的结构自主性。</h1>
         <p class="lead" data-i18n="hero_lead">上传 Python、JavaScript、TypeScript 源码或 ZIP 项目。测评引擎在本地解析控制流、数据流与调用关系，逐一评估目标自主性、持续自主性、自我认知、独立决策、自我改进与环境交互，交叉复核矛盾后输出可定位证据与 100 分制 AI Autonomy Index。</p>
-        <div class="chips">
-          <span class="chip" data-i18n="chip1">零上传 · 纯浏览器本地</span>
-          <span class="chip" data-i18n="chip2">不执行用户代码</span>
-          <span class="chip" data-i18n="chip3">非意识概率 · 未验证显式标注</span>
-          <span class="chip" data-i18n="chip4">标准版本可追溯</span>
-        </div>
+        <p class="auto-hero-note" data-i18n="hero_note">零上传 · 不执行用户代码 · 不输出意识概率 · 未验证项显式标注</p>
       </div>
     </section>
 
@@ -99,7 +92,7 @@
           <ul class="file-list" id="file-list"></ul>
           <div class="auto-actions">
             <button type="button" class="btn btn-primary" id="auto-run" data-i18n="run">开始本地测评</button>
-            <button type="button" class="btn btn-secondary" id="auto-clear" data-i18n="clear">清空</button>
+            <button type="button" class="text-action" id="auto-clear" data-i18n="clear">清空</button>
           </div>
           <div id="auto-status" role="status" aria-live="polite"></div>
         </div>
@@ -136,9 +129,9 @@
           </div>
           <div class="auto-actions">
             <button type="button" class="btn btn-primary" id="export-pdf" data-i18n="pdf">导出 PDF 报告</button>
-            <button type="button" class="btn btn-secondary" id="print-report" data-i18n="print">打印 / 另存为 PDF</button>
-            <button type="button" class="btn btn-secondary" id="export-json" data-i18n="json">导出 JSON 报告</button>
-            <button type="button" class="btn btn-ghost" id="save-history" data-i18n="save_history">保存到本机历史</button>
+            <button type="button" class="text-action" id="print-report" data-i18n="print">打印 / 另存为 PDF</button>
+            <button type="button" class="text-action" id="export-json" data-i18n="json">导出 JSON 报告</button>
+            <button type="button" class="text-action" id="save-history" data-i18n="save_history">保存到本机历史</button>
           </div>
         </div>
 
@@ -193,7 +186,7 @@
         <svg class="trend-svg" id="trend-svg" viewBox="0 0 640 130" role="img" aria-label="AAI 历史趋势"></svg>
         <div id="history-list" style="font-size:0.85rem;margin-top:12px;"></div>
         <div class="auto-actions">
-          <button type="button" class="btn btn-ghost" id="clear-history" data-i18n="clear_history">清除本机历史</button>
+          <button type="button" class="text-action" id="clear-history" data-i18n="clear_history">清除本机历史</button>
         </div>
       </section>
 
